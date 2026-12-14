@@ -4,8 +4,9 @@ import XCTest
 final class ArchiveTests: XCTestCase {
     private func fixture() throws -> Data {
         let bundle = Bundle(for: ArchiveTests.self)
-        let url = try XCTUnwrap(bundle.url(forResource: "arquivo-teste", withExtension: "avivo"))
-        return try Data(contentsOf: url)
+        let url = bundle.url(forResource: "arquivo-teste", withExtension: "avivo")
+            ?? bundle.url(forResource: "arquivo-teste", withExtension: "avivo", subdirectory: "Fixtures")
+        return try Data(contentsOf: try XCTUnwrap(url))
     }
 
     func testOpensArchiveProducedByThePWA() throws {

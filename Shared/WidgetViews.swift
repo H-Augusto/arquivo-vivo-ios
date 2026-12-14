@@ -79,29 +79,35 @@ struct MemoryWidgetContent: View {
     // MARK: - Families
 
     private func small(_ memory: WidgetMemory) -> some View {
-        ZStack(alignment: .bottomLeading) {
-            photo(memory)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .clipped()
-            LinearGradient(
-                colors: [.clear, .black.opacity(0.62)],
-                startPoint: .center,
-                endPoint: .bottom
-            )
-            VStack(alignment: .leading, spacing: 2) {
-                Text("MEMÓRIA · \(memory.dateLabel)")
-                    .font(labelFont)
-                    .tracking(1.1)
-                    .foregroundStyle(.white.opacity(0.86))
-                Text(memory.caption.isEmpty ? "Sem legenda" : memory.caption)
-                    .font(captionFont)
-                    .italic()
-                    .foregroundStyle(.white)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.8)
+        photo(memory)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .clipped()
+            .overlay(alignment: .bottom) {
+                LinearGradient(
+                    colors: [.clear, .black.opacity(0.7)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .frame(height: 96)
+                .allowsHitTesting(false)
             }
-            .padding(10)
-        }
+            .overlay(alignment: .bottomLeading) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("MEMÓRIA · \(memory.dateLabel)")
+                        .font(labelFont)
+                        .tracking(1.1)
+                        .foregroundStyle(.white.opacity(0.88))
+                        .lineLimit(1)
+                    Text(memory.caption.isEmpty ? "Sem legenda" : memory.caption)
+                        .font(.system(size: 12, design: .serif))
+                        .italic()
+                        .foregroundStyle(.white)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.75)
+                }
+                .padding(10)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
     }
 
     private func medium(_ memory: WidgetMemory) -> some View {
