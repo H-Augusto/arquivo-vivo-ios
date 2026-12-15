@@ -89,7 +89,10 @@ struct HomeView: View {
     }
 
     private var greeting: String {
-        let name = content.recipient
+        let name = content.recipient.trimmingCharacters(in: .whitespacesAndNewlines)
+        if DateText.isBirthday() {
+            return name.isEmpty ? "Feliz aniversário." : "Feliz aniversário, \(name)."
+        }
         let salute = DateText.greeting()
         return name.isEmpty ? "\(salute)." : "\(salute), \(name)."
     }

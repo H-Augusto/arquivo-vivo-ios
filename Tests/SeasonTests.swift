@@ -74,4 +74,13 @@ final class SeasonTests: XCTestCase {
         XCTAssertEqual(content.memories(in: "c1").map(\.id), ["a"])
         XCTAssertEqual(content.collectionName("c1"), "Nós dois")
     }
+
+    func testBirthdayInLisbon() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = DateText.lisbon
+        let birthday = calendar.date(from: DateComponents(year: 2027, month: 1, day: 8, hour: 0, minute: 30))!
+        let eve = calendar.date(from: DateComponents(year: 2027, month: 1, day: 7, hour: 23, minute: 30))!
+        XCTAssertTrue(DateText.isBirthday(birthday))
+        XCTAssertFalse(DateText.isBirthday(eve))
+    }
 }

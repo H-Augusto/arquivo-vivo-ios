@@ -159,4 +159,11 @@ enum DateText {
         default: return "Boa noite"
         }
     }
+
+    static func isBirthday(_ date: Date = Date()) -> Bool {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = lisbon
+        return calendar.component(.month, from: date) == 1
+            && calendar.component(.day, from: date) == 8
+    }
 }
