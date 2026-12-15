@@ -33,6 +33,8 @@ Widget/                  configuração do widget e App Intents
 Shared/                  modelos, criptografia, armazenamento, tema, views do widget
 Tests/                   testes e fixture .avivo gerada pelo PWA
 .github/workflows/ios.yml build + testes + snapshots no macOS
+.github/workflows/testflight.yml arquivo + envio ao TestFlight (manual)
+RELEASE.md               passo a passo de conta, certificado, secrets e TestFlight
 ```
 
 ## Rodar localmente (precisa de macOS + Xcode 15+)
@@ -88,9 +90,10 @@ simulador e publica `snapshots/`. É assim que o projeto é validado sem um Mac 
 
 Sem os gates, a entrega de 08/01 é o PWA, que já está pronto. O widget chega depois.
 
-O upload para a App Store Connect ainda precisa de assinatura. As opções sem Mac são:
-Xcode Cloud (configurado pela App Store Connect) ou um runner macOS com Fastlane e uma
-chave da App Store Connect; a escolha depende da conta e será feita no gate G1/G2.
+O caminho escolhido é o workflow manual `TestFlight`: `xcodebuild` com assinatura
+automática, `-exportArchive` e `xcrun altool`, autenticado por uma chave da App Store
+Connect. Não precisa de Mac em casa, só da conta Apple e dos secrets descritos em
+[RELEASE.md](RELEASE.md).
 
 ## Privacidade
 
