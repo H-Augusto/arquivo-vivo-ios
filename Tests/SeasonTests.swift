@@ -75,6 +75,18 @@ final class SeasonTests: XCTestCase {
         XCTAssertEqual(content.collectionName("c1"), "Nós dois")
     }
 
+    func testArchiveURLWithoutScheme() {
+        XCTAssertEqual(
+            RemoteArchive.baseURL(from: "arquivo-vivo.pages.dev")?.absoluteString,
+            "https://arquivo-vivo.pages.dev"
+        )
+        XCTAssertEqual(
+            RemoteArchive.baseURL(from: " https://arquivo-vivo.pages.dev/ ")?.absoluteString,
+            "https://arquivo-vivo.pages.dev/"
+        )
+        XCTAssertNil(RemoteArchive.baseURL(from: "   "))
+    }
+
     func testBirthdayInLisbon() {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = DateText.lisbon

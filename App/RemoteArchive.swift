@@ -23,14 +23,24 @@ enum RemoteError: LocalizedError {
 }
 
 enum RemoteArchive {
+    /// Accepts what people actually type: with or without https://.
+    static func baseURL(from raw: String) -> URL? {
+        let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return nil }
+        let withScheme = text.contains("://") ? text : "https://" + text
+        return URL(string: withScheme)
+    }
+
     /// Downloads latest.json + the encrypted archive from the static host and opens it.
     static func download() async throws -> ArchivePayload {
-        let baseString = SharedStore.archiveURLString.trimmingCharacters(in: .whitespacesAndNewlines)
+        let baseString = SharedStore.archiveURLString
         let password = SharedStore.archivePassword
-        guard !baseString.isEmpty, !password.isEmpty else { throw RemoteError.missingConfig }
-        guard let base = URL(string: baseString) else { throw RemoteError.invalidURL }
+        guard !baseString.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, !password.isEmpty else {
+            throw RemoteError.missingConfig
+        }
+        guard let base = baseURL(from: baseString) else { throw RemoteError.invalidURL }
 
-        let folderString = baseString.hasSuffix("/") ? baseString : baseString + "/"
+        let folderString = base.absoluteString.hasSuffix("/") ? base.absoluteString : base.absoluteString + "/"
         guard let folder = URL(string: folderString) else { throw RemoteError.invalidURL }
 
         let latestURL = folder.appendingPathComponent("latest.json")
