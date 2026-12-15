@@ -79,35 +79,39 @@ struct MemoryWidgetContent: View {
     // MARK: - Families
 
     private func small(_ memory: WidgetMemory) -> some View {
-        photo(memory)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .clipped()
-            .overlay(alignment: .bottom) {
-                LinearGradient(
-                    colors: [.clear, .black.opacity(0.7)],
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
-                .frame(height: 96)
-                .allowsHitTesting(false)
-            }
-            .overlay(alignment: .bottomLeading) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("MEMÓRIA · \(memory.dateLabel)")
-                        .font(labelFont)
-                        .tracking(1.1)
-                        .foregroundStyle(.white.opacity(0.88))
-                        .lineLimit(1)
-                    Text(memory.caption.isEmpty ? "Sem legenda" : memory.caption)
-                        .font(.system(size: 12, design: .serif))
-                        .italic()
-                        .foregroundStyle(.white)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.75)
+        GeometryReader { proxy in
+            let width = proxy.size.width
+            photo(memory)
+                .frame(width: width, height: proxy.size.height)
+                .clipped()
+                .overlay(alignment: .bottom) {
+                    LinearGradient(
+                        colors: [.clear, .black.opacity(0.7)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                    .frame(height: 96)
+                    .allowsHitTesting(false)
                 }
-                .padding(10)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
+                .overlay(alignment: .bottomLeading) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("MEMÓRIA · \(memory.dateLabel)")
+                            .font(labelFont)
+                            .tracking(1.1)
+                            .foregroundStyle(.white.opacity(0.88))
+                            .lineLimit(1)
+                        Text(memory.caption.isEmpty ? "Sem legenda" : memory.caption)
+                            .font(.system(size: 12, design: .serif))
+                            .italic()
+                            .foregroundStyle(.white)
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.75)
+                    }
+                    .frame(width: max(0, width - 20), alignment: .leading)
+                    .padding(10)
+                }
+        }
+        .clipped()
     }
 
     private func medium(_ memory: WidgetMemory) -> some View {
